@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="posGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6B00" />
+      <stop offset="48%" stop-color="#E11D48" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0B0B0D" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="url(#posGrad)" stroke-opacity="0.55" stroke-width="2" />
+  <path d="M18 22C18 19.7909 19.7909 18 22 18H42C44.2091 18 46 19.7909 46 22V33C46 35.2091 44.2091 37 42 37H22C19.7909 37 18 35.2091 18 33V22Z" fill="url(#posGrad)" fill-opacity="0.16" stroke="url(#posGrad)" stroke-width="2.5" />
+  <path d="M24 27.5H34M24 31.5H29" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+  <circle cx="40" cy="27.5" r="2.2" fill="#FF6B00" />
+  <path d="M23 44H41" stroke="rgba(255,255,255,0.8)" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M32 37V44" stroke="rgba(255,255,255,0.6)" stroke-width="2.6" stroke-linecap="round" />
+</svg>
