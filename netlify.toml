@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Makes page refreshes and direct links work for a single-page app
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
