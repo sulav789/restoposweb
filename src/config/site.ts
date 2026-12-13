@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
   targetPlatform: 'Windows (x64)',
   installerPattern: /setup.*\.(exe|msi)$|\.(exe|msi)$/i,
   setupDownloadUrl:
-    'https://drive.google.com/file/d/19LGSy1fVzpwjcb5FTZ6MYIfPSDm8EGMU/view?usp=drive_link',
+    'https://drive.google.com/uc?export=download&id=19LGSy1fVzpwjcb5FTZ6MYIfPSDm8EGMU',
 
   github: {
     owner: GITHUB_OWNER,
