@@ -1,4 +1,5 @@
-node_modules
-dist
-*.tsbuildinfo
-.DS_Store
+# Node & Electron
+node_modules/
+dist/
+dist-electron/
+release/

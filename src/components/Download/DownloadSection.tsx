@@ -1,12 +1,11 @@
 import {
   ArrowUpRight,
   Calendar,
-  Clock,
   Download,
   ExternalLink,
   Github,
   HardDriveDownload,
-  Package,
+  Smartphone,
   Tag,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -21,9 +20,20 @@ interface DownloadSectionProps {
   github: GitHubDataState;
 }
 
+const ANDROID_INSTALL_STEPS = [
+  'Download the APK file to your Android phone or tablet.',
+  'Open the downloaded APK from your notifications or Files app.',
+  'When Android asks, allow installs from that source.',
+  'Tap Install to finish setting up the app.',
+];
+
 export function DownloadSection({ github }: DownloadSectionProps) {
   const reducedMotion = useReducedMotion();
-  const { latestRelease, windowsInstaller, status, errorMessage } = github;
+  const { latestRelease, windowsInstaller, status } = github;
+  const windowsDownloadUrl = windowsInstaller
+    ? windowsInstaller.browser_download_url
+    : SITE_CONFIG.setupDownloadUrl;
+  const versionLabel = latestRelease?.tag_name ?? SITE_CONFIG.version;
 
   return (
     <section
@@ -47,12 +57,11 @@ export function DownloadSection({ github }: DownloadSectionProps) {
           </p>
           <AnimatedWords
             as="h2"
-            text="Ready to simplify your restaurant operations?"
+            text="Download for Windows and Android."
             className="mt-4 font-[var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl"
           />
           <p className="mx-auto mt-4 max-w-2xl text-base text-zinc-400 sm:text-lg">
-            Download the Windows 64-bit setup package directly or track published releases and source
-            tags on GitHub.
+            Both apps run offline with separate local SQLite databases.
           </p>
         </div>
 
@@ -68,11 +77,7 @@ export function DownloadSection({ github }: DownloadSectionProps) {
             <div className="flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#FF6B00]/35 bg-[#FF6B00]/12 px-3.5 py-1 font-mono text-xs font-semibold text-[#FF9C59]">
                 <Tag className="h-3.5 w-3.5" aria-hidden="true" />
-                {status === 'loading'
-                  ? 'Checking GitHub releases...'
-                  : latestRelease
-                    ? `Version ${latestRelease.tag_name}`
-                    : `Version ${SITE_CONFIG.fallbackVersion}`}
+                {status === 'loading' ? `Version ${SITE_CONFIG.version}` : `Version ${versionLabel}`}
               </span>
 
               {latestRelease?.published_at && (
@@ -84,96 +89,116 @@ export function DownloadSection({ github }: DownloadSectionProps) {
             </div>
 
             <span className="font-mono text-xs text-zinc-400">
-              Target: Windows 10 / 11 (x64) · NSIS
+              {SITE_CONFIG.targetPlatform}
             </span>
           </div>
 
-          {/* Primary Windows Setup File Download + GitHub Release Options */}
-          <div className="mt-7 grid gap-6 lg:grid-cols-12 lg:items-center">
-            <div className="space-y-3 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 text-sm font-semibold text-white">
-                <HardDriveDownload className="h-4.5 w-4.5 text-[#FF8A3D]" aria-hidden="true" />
-                <span>Windows Setup Installer (64-bit)</span>
+          {/* Windows & Android Download Cards */}
+          <div className="mt-7 grid gap-6 md:grid-cols-2">
+            {/* Windows Card */}
+            <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0A0A0D] p-6">
+              <div className="space-y-3">
+                <div className="inline-flex items-center gap-2 text-base font-semibold text-white">
+                  <HardDriveDownload className="h-5 w-5 text-[#FF8A3D]" aria-hidden="true" />
+                  <span>Windows Desktop (.exe)</span>
+                </div>
+                <p className="text-sm leading-relaxed text-zinc-300">
+                  {windowsInstaller
+                    ? `GitHub Release asset ${windowsInstaller.name} (${formatBytes(windowsInstaller.size)}).`
+                    : 'Windows 10 / 11 (64-bit) installer with Electron, local SQLite, PDF invoices, and 58mm/80mm thermal receipt printing.'}
+                </p>
+                {!windowsInstaller && (
+                  <p className="text-xs text-zinc-400">
+                    GitHub Release v{versionLabel} has no attached .exe yet, so this button uses the
+                    current Windows setup link.
+                  </p>
+                )}
               </div>
 
-              {status === 'loading' ? (
-                <div className="flex items-center gap-2.5 text-sm text-zinc-400">
-                  <Clock className="h-4 w-4 animate-spin text-[#FF6B00]" aria-hidden="true" />
-                  <span>Checking GitHub Releases for attached binary assets...</span>
-                </div>
-              ) : windowsInstaller ? (
-                <p className="text-sm leading-relaxed text-zinc-300">
-                  GitHub Release asset{' '}
-                  <code className="text-white">{windowsInstaller.name}</code> (
-                  {formatBytes(windowsInstaller.size)}) is available, alongside the Google Drive
-                  setup mirror.
-                </p>
-              ) : (
-                <div className="space-y-2">
-                  <p className="text-sm leading-relaxed text-zinc-300">
-                    Download the Windows setup file directly via the Google Drive setup package link
-                    documented in the repository.
-                  </p>
-                  <p className="text-xs text-zinc-400">
-                    {latestRelease
-                      ? `GitHub Release v${latestRelease.tag_name} is published without an attached .exe/.msi binary yet (GitHub Release installer coming soon).`
-                      : errorMessage ??
-                        'GitHub Release installer binary coming soon; use the direct setup file or visit GitHub Releases.'}
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-5 lg:justify-end">
-              {windowsInstaller ? (
+              <div className="mt-6 flex flex-col gap-3">
                 <MagneticWrapper>
                   <a
-                    href={windowsInstaller.browser_download_url}
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#FF6B00] via-[#E11D48] to-[#9333EA] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_36px_-10px_rgba(255,107,0,0.65)] transition-transform hover:scale-[1.02] sm:w-auto"
+                    href={windowsDownloadUrl}
+                    target={windowsInstaller ? undefined : '_blank'}
+                    rel={windowsInstaller ? undefined : 'noopener noreferrer'}
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#FF6B00] via-[#E11D48] to-[#9333EA] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_36px_-10px_rgba(255,107,0,0.65)] transition-transform hover:scale-[1.02]"
                   >
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    Download from GitHub
+                    <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    Download for Windows (.exe)
+                    {!windowsInstaller && (
+                      <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                    )}
                   </a>
                 </MagneticWrapper>
-              ) : (
-                <MagneticWrapper>
-                  <a
-                    href={SITE_CONFIG.setupDownloadUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#FF6B00] via-[#E11D48] to-[#9333EA] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_36px_-10px_rgba(255,107,0,0.65)] transition-transform hover:scale-[1.02] sm:w-auto"
-                  >
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    Download Setup File
-                    <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
-                  </a>
-                </MagneticWrapper>
-              )}
 
-              {windowsInstaller && (
                 <a
-                  href={SITE_CONFIG.setupDownloadUrl}
+                  href={SITE_CONFIG.github.latestReleasePageUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/14 bg-white/[0.04] px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
+                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-5 py-2 text-xs font-medium text-zinc-300 transition-colors hover:border-white/28 hover:text-white"
                 >
-                  <Package className="h-4 w-4 text-[#FF8A3D]" aria-hidden="true" />
-                  Setup Mirror (Drive)
+                  <Tag className="h-3.5 w-3.5 text-[#D946EF]" aria-hidden="true" />
+                  View Latest GitHub Release
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
-              )}
-
-              <a
-                href={SITE_CONFIG.github.releasesUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/14 bg-white/[0.04] px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
-              >
-                <Tag className="h-4 w-4 text-[#D946EF]" aria-hidden="true" />
-                GitHub Releases
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+              </div>
             </div>
+
+            {/* Android Card */}
+            <div className="flex flex-col justify-between rounded-2xl border border-[#FF6B00]/28 bg-gradient-to-b from-[#151110] to-[#0A0A0D] p-6">
+              <div className="space-y-3">
+                <div className="inline-flex items-center gap-2 text-base font-semibold text-white">
+                  <Smartphone className="h-5 w-5 text-[#FF9C59]" aria-hidden="true" />
+                  <span>Android App (APK)</span>
+                </div>
+                <p className="text-sm leading-relaxed text-zinc-300">
+                  Standalone offline Android app powered by Capacitor and native local SQLite.
+                </p>
+                <p className="text-xs text-zinc-400">
+                  Direct thermal printing isn&apos;t available on Android. Export a PDF invoice to
+                  print or share.
+                </p>
+              </div>
+
+              <div className="mt-6 flex flex-col gap-3">
+                <MagneticWrapper>
+                  <a
+                    href={SITE_CONFIG.androidApkDownloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#080808] transition-colors hover:bg-[#FF6B00] hover:text-white"
+                  >
+                    <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    Download for Android (APK)
+                    <ExternalLink className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                  </a>
+                </MagneticWrapper>
+
+                <p className="text-center text-xs text-zinc-500">
+                  Direct APK download · Version {SITE_CONFIG.version}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Android Install Steps */}
+          <div className="mt-7 rounded-2xl border border-white/10 bg-[#0A0A0D] p-6">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#FF8A3D]">
+              Android Install Steps
+            </p>
+            <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {ANDROID_INSTALL_STEPS.map((step, index) => (
+                <li
+                  key={step}
+                  className="flex items-start gap-3 rounded-xl border border-white/8 bg-[#111114] p-4"
+                >
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF6B00]/15 font-mono text-xs font-semibold text-[#FF9C59]">
+                    {index + 1}
+                  </span>
+                  <span className="text-sm leading-snug text-zinc-300">{step}</span>
+                </li>
+              ))}
+            </ol>
           </div>
 
           {/* Release Notes Preview when present */}

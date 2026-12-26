@@ -54,7 +54,7 @@ export function Navbar({ latestVersion }: NavbarProps) {
               {SITE_CONFIG.shortBrand}
             </span>
             <span className="mt-0.5 text-[11px] font-medium text-zinc-400">
-              Offline Windows Desktop{latestVersion ? ` · v${latestVersion}` : ''}
+              Windows &amp; Android · v{latestVersion ?? SITE_CONFIG.version}
             </span>
           </span>
         </a>

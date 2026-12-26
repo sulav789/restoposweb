@@ -130,6 +130,8 @@ export const SCREENSHOT_ASSETS: ScreenshotAsset[] = [
   },
 ];
 
+export const ANDROID_SCREENSHOT_ASSETS: ScreenshotAsset[] = [];
+
 export const FEATURE_MODULES: FeatureModule[] = [
   {
     id: 'pos-workflow',
@@ -240,12 +242,21 @@ export const FEATURE_MODULES: FeatureModule[] = [
 
 export const TECH_STACK_ITEMS: TechStackItem[] = [
   {
+    id: 'capacitor',
+    name: 'Capacitor',
+    version: 'Android Runtime',
+    role: 'Android Shell & Native SQLite',
+    description:
+      'Packages the shared React and TypeScript interface as a standalone offline Android APK backed by native local SQLite storage.',
+    category: 'Runtime',
+  },
+  {
     id: 'electron',
     name: 'Electron',
     version: 'v45 (^45.6.1)',
-    role: 'Desktop Shell & Thermal Printing',
+    role: 'Windows Desktop Shell & Thermal Printing',
     description:
-      'Runs the single-device desktop runtime and 3-layer IPC architecture (Main, Preload contextBridge, Renderer), including BrowserWindow thermal receipt printing.',
+      'Runs the desktop runtime and 3-layer IPC architecture (Main, Preload contextBridge, Renderer), including BrowserWindow thermal receipt printing.',
     category: 'Runtime',
   },
   {
@@ -372,75 +383,59 @@ export const DOC_RESOURCES: DocResource[] = [
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: 'what-is-it',
-    question: 'What is Restaurant POS & Management System?',
-    answer:
-      'It is a single-device, offline-first Windows desktop Point of Sale and restaurant management application tailored for the Nepalese hospitality market (fine dining, casual dining, cafes, fast food, and bakeries), using NPR (Rs. / NPR) currency and an English interface.',
-    sourceRef: 'README.md & ARCHITECTURE.md §1',
-  },
-  {
-    id: 'is-it-free-open-source',
-    question: 'Is it free and open source?',
-    answer:
-      'The project is hosted publicly on GitHub at sulav789/Restaurant-POS-and-Management-System. At present, the repository publishes README.md, ARCHITECTURE.md, and build configurations, while no formal open-source LICENSE file or full src/ tree has been added to the public repository yet.',
-    sourceRef: 'GitHub Repository Inspection',
-  },
-  {
     id: 'require-internet',
-    question: 'Does it require an internet connection?',
+    question: 'Does it need internet?',
     answer:
-      'No. As documented in ARCHITECTURE.md, the desktop application is designed with zero internet dependency—no cloud sync, remote database, or external APIs. Note that QR payment options (Fonepay, eSewa, Khalti) record manual staff confirmation locally rather than calling live payment gateways.',
-    sourceRef: 'ARCHITECTURE.md §1 & §4',
+      'No. Both the Windows desktop app and the Android APK work offline using local SQLite databases on the device—no cloud account, remote database, or external server is required. QR payment methods (Fonepay, eSewa, Khalti) are confirmed manually by staff rather than calling live payment gateways.',
+    sourceRef: 'README.md',
   },
   {
-    id: 'where-data-stored',
-    question: 'Where is restaurant data stored?',
+    id: 'versions-sync',
+    question: 'Do the two versions sync?',
     answer:
-      'All restaurant settings, menus, users, orders, bills, payments, cash sessions, and backup metadata are stored locally on the device inside a SQLite database using Node/Electron built-in node:sqlite (DatabaseSync) in WAL mode with foreign keys enabled.',
-    sourceRef: 'README.md & ARCHITECTURE.md §2, §4',
+      "No. Windows and Android keep separate local databases on each device. They don't sync yet, and changes made on one platform do not automatically appear on the other.",
+    sourceRef: 'README.md & Release v1.1.0 Notes',
   },
   {
-    id: 'how-to-install',
-    question: 'How do I install it on Windows?',
+    id: 'print-receipts',
+    question: 'Can it print receipts?',
     answer:
-      'Download the Windows 64-bit setup file from the Download section (available via the Google Drive setup link and future GitHub Releases NSIS .exe assets), then run the installer wizard. The NSIS package supports choosing a custom install directory and creating Desktop/Start Menu shortcuts.',
-    sourceRef: 'README.md & package.json (build.win / build.nsis)',
-  },
-  {
-    id: 'how-to-update',
-    question: 'How do application updates affect existing restaurant data?',
-    answer:
-      'The electron-builder NSIS configuration explicitly sets deleteAppDataOnUninstall: false so local application data is preserved on uninstall. Because no auto-updater server is configured, always create a manual backup before upgrading or reinstalling.',
-    sourceRef: 'package.json (build.nsis.deleteAppDataOnUninstall)',
+      "On Windows, the app supports 58mm and 80mm thermal receipt printing and reprinting, as well as PDF invoices. Direct thermal printing isn't available on Android—export a PDF invoice to print or share instead.",
+    sourceRef: 'README.md & Platform Notes',
   },
   {
     id: 'how-to-backup',
-    question: 'How do I back up and restore restaurant data?',
+    question: 'How do I back up my data?',
     answer:
-      'The Backup & Restore module creates automatic daily backups on startup and supports manual backups using SQLite VACUUM INTO with SHA-256 checksums. Restores run PRAGMA integrity_check, require confirmation, and automatically create a pre-restore safety snapshot first.',
-    sourceRef: 'README.md & ARCHITECTURE.md §4, §6',
+      'Use the built-in Backup & Restore module. It creates automatic local backups and supports manual backups with database integrity verification, backup history, restore confirmation, and a safety snapshot before restoring. Always create a manual backup before updating or reinstalling.',
+    sourceRef: 'README.md',
+  },
+  {
+    id: 'what-is-it',
+    question: 'What is Restaurant POS & Management System?',
+    answer:
+      'It is an offline-first Point of Sale and restaurant management application for Windows and Android, designed for Nepalese restaurants, cafes, fast food counters, and bakeries.',
+    sourceRef: 'README.md',
   },
   {
     id: 'what-is-excluded',
-    question: 'What features are intentionally NOT included?',
+    question: 'What features are NOT included?',
     answer:
-      'ARCHITECTURE.md explicitly scopes out inventory/ingredient tracking, supplier management, payroll, waiter tips/commissions, loyalty points, online delivery, reservation booking management, Kitchen Display System (KDS), printed KOT, automatic tax calculations, refunds, multi-branch support, and multi-device sync.',
-    sourceRef: 'ARCHITECTURE.md §1 (Strictly Excluded Modules)',
-  },
-  {
-    id: 'report-bugs-contribute',
-    question: 'Where can I report bugs or contribute?',
-    answer:
-      'Bugs and feature feedback can be submitted on the GitHub Issues page. Because a CONTRIBUTING.md guide and LICENSE file are not yet published in the repository, check the repository or open an issue to coordinate before submitting pull requests.',
-    sourceRef: 'GitHub Repository (has_issues: true, has_pull_requests: true)',
+      'The current version does not include Windows–Android sync, cloud database/backup, automatic payment gateway verification, inventory and ingredient tracking, supplier/purchase management, payroll, multi-branch management, or online ordering and delivery integration.',
+    sourceRef: 'README.md (Current Limitations)',
   },
 ];
 
+export const KEY_LIMITATIONS = [
+  "Windows and Android keep separate data. They don't sync yet.",
+  "Direct thermal printing isn't available on Android. Export a PDF invoice to print or share.",
+];
+
 export const EXCLUDED_MODULES_NOTE = [
+  'Cloud sync & cloud backup',
+  'Automatic payment gateway verification',
   'Inventory & ingredient tracking',
-  'Kitchen Display System (KDS) & printed KOT',
-  'Automatic tax calculations & refunds',
-  'Multi-device sync & multi-branch management',
-  'Online delivery & loyalty points',
-  'Payroll & waiter commissions/tips',
+  'Online ordering & delivery integration',
+  'Multi-branch management',
+  'Payroll & supplier management',
 ];

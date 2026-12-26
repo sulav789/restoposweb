@@ -9,6 +9,7 @@ export interface ScreenshotAsset {
   caption: string;
   captureInstruction: string;
   aspectRatio: string;
+  platform?: 'windows' | 'android';
 }
 
 export interface FeatureModule {

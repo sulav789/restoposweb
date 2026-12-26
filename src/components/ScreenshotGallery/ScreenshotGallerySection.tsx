@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Monitor, Smartphone, X } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { SCREENSHOT_ASSETS } from '@/data/productData';
+import { ANDROID_SCREENSHOT_ASSETS, SCREENSHOT_ASSETS } from '@/data/productData';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { AnimatedWords } from '@/components/shared/AnimatedWords';
 import { DesktopFramePlaceholder } from '@/components/shared/DesktopFramePlaceholder';
@@ -18,21 +18,29 @@ export function ScreenshotGallerySection({
 }: ScreenshotGallerySectionProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const reducedMotion = useReducedMotion();
+  const [platform, setPlatform] = useState<'windows' | 'android'>('windows');
+
+  const visibleScreenshots =
+    platform === 'windows' ? SCREENSHOT_ASSETS : ANDROID_SCREENSHOT_ASSETS;
+
+  const activeList = activeScreenshot?.platform === 'android'
+    ? ANDROID_SCREENSHOT_ASSETS
+    : SCREENSHOT_ASSETS;
 
   const activeIndex = activeScreenshot
-    ? SCREENSHOT_ASSETS.findIndex((item) => item.id === activeScreenshot.id)
+    ? activeList.findIndex((item) => item.id === activeScreenshot.id)
     : -1;
 
   const showPrev = () => {
-    if (activeIndex < 0) return;
-    const prevIdx = (activeIndex - 1 + SCREENSHOT_ASSETS.length) % SCREENSHOT_ASSETS.length;
-    onSelectScreenshot(SCREENSHOT_ASSETS[prevIdx]);
+    if (activeIndex < 0 || activeList.length === 0) return;
+    const prevIdx = (activeIndex - 1 + activeList.length) % activeList.length;
+    onSelectScreenshot(activeList[prevIdx]);
   };
 
   const showNext = () => {
-    if (activeIndex < 0) return;
-    const nextIdx = (activeIndex + 1) % SCREENSHOT_ASSETS.length;
-    onSelectScreenshot(SCREENSHOT_ASSETS[nextIdx]);
+    if (activeIndex < 0 || activeList.length === 0) return;
+    const nextIdx = (activeIndex + 1) % activeList.length;
+    onSelectScreenshot(activeList[nextIdx]);
   };
 
   useEffect(() => {
@@ -131,53 +139,98 @@ export function ScreenshotGallerySection({
             </p>
             <AnimatedWords
               as="h2"
-              text="Ten verified screens. Ready for real captures."
+              text="Windows and Android screenshots."
               className="mt-4 font-[var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl"
             />
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-zinc-400">
-            Each desktop frame maps to a confirmed application module and loads automatically once
-            you place the corresponding <code className="text-zinc-200">.png</code> file in{' '}
-            <code className="text-zinc-200">public/images/screenshots/</code>.
-          </p>
+
+          {/* Platform Tabs */}
+          <div
+            role="tablist"
+            aria-label="Screenshot platform"
+            className="inline-flex w-fit items-center rounded-full border border-white/12 bg-[#111114] p-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={platform === 'windows'}
+              onClick={() => setPlatform('windows')}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                platform === 'windows'
+                  ? 'bg-white text-[#080808]'
+                  : 'text-zinc-300 hover:text-white'
+              }`}
+            >
+              <Monitor className="h-4 w-4" aria-hidden="true" />
+              Windows ({SCREENSHOT_ASSETS.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={platform === 'android'}
+              onClick={() => setPlatform('android')}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                platform === 'android'
+                  ? 'bg-white text-[#080808]'
+                  : 'text-zinc-300 hover:text-white'
+              }`}
+            >
+              <Smartphone className="h-4 w-4" aria-hidden="true" />
+              Android
+            </button>
+          </div>
         </div>
 
-        {/* Responsive Screenshot Grid */}
-        <div className="mt-14 grid gap-7 md:grid-cols-2">
-          {SCREENSHOT_ASSETS.map((shot, idx) => (
-            <motion.figure
-              key={shot.id}
-              initial={reducedMotion ? false : { opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.58,
-                delay: reducedMotion ? 0 : (idx % 2) * 0.08,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="group space-y-3"
-            >
-              <DesktopFramePlaceholder
-                screenshot={shot}
-                onExpand={(item) => onSelectScreenshot(item)}
-                compact
-              />
-              <figcaption className="flex items-start justify-between gap-4 px-1">
-                <div>
-                  <p className="text-sm font-semibold text-white">{shot.title}</p>
-                  <p className="mt-0.5 text-xs text-zinc-400">{shot.caption}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onSelectScreenshot(shot)}
-                  className="shrink-0 rounded-full border border-white/12 px-3 py-1 text-xs font-medium text-zinc-300 transition-colors hover:border-[#FF6B00]/50 hover:text-white"
-                >
-                  Expand
-                </button>
-              </figcaption>
-            </motion.figure>
-          ))}
-        </div>
+        {/* Responsive Screenshot Grid or Empty Android Notice */}
+        {visibleScreenshots.length === 0 ? (
+          <div className="mt-14 rounded-3xl border border-dashed border-white/16 bg-[#111114] px-6 py-16 text-center">
+            <Smartphone className="mx-auto h-10 w-10 text-[#FF8A3D]" aria-hidden="true" />
+            <h3 className="mt-4 font-[var(--font-display)] text-xl font-semibold text-white">
+              Android screenshots coming soon
+            </h3>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-zinc-400">
+              No images were found in <code className="text-zinc-200">public/android-screenshots/</code>{' '}
+              yet. Add your real Android captures there and they will be displayed here without any
+              mockups or fake previews.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-14 grid gap-7 md:grid-cols-2">
+            {visibleScreenshots.map((shot, idx) => (
+              <motion.figure
+                key={shot.id}
+                initial={reducedMotion ? false : { opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.58,
+                  delay: reducedMotion ? 0 : (idx % 2) * 0.08,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="group space-y-3"
+              >
+                <DesktopFramePlaceholder
+                  screenshot={shot}
+                  onExpand={(item) => onSelectScreenshot(item)}
+                  compact
+                />
+                <figcaption className="flex items-start justify-between gap-4 px-1">
+                  <div>
+                    <p className="text-sm font-semibold text-white">{shot.title}</p>
+                    <p className="mt-0.5 text-xs text-zinc-400">{shot.caption}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onSelectScreenshot(shot)}
+                    className="shrink-0 rounded-full border border-white/12 px-3 py-1 text-xs font-medium text-zinc-300 transition-colors hover:border-[#FF6B00]/50 hover:text-white"
+                  >
+                    Expand
+                  </button>
+                </figcaption>
+              </motion.figure>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Native Top-Layer Accessible Lightbox Dialog */}

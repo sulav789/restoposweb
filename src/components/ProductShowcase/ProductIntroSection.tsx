@@ -6,27 +6,27 @@ import { AnimatedWords } from '@/components/shared/AnimatedWords';
 const PILLARS = [
   {
     icon: HardDrive,
-    title: 'Single-Device Offline Reliability',
+    title: 'Offline-First on Both Platforms',
     description:
-      'Runs directly on your Windows counter machine with local SQLite storage—no cloud outage can halt order-taking or billing.',
+      'Runs locally on Windows PCs (Electron) and Android devices (Capacitor) with local SQLite storage—no internet required.',
   },
   {
     icon: Layers,
     title: 'Unified Floor-to-Billing Flow',
     description:
-      'Connects menu items, Dine-in and Takeaway pricing, visual table statuses, kitchen order progression, and split payments in one window.',
+      'Dine-in and takeaway ordering, table management, order transfer and merge, split bills, split payments, and discounts in one app.',
   },
   {
     icon: Printer,
-    title: 'Built for Local Nepalese Operations',
+    title: 'Cash & Manual QR Payments',
     description:
-      'Pre-configured for NPR (Rs.) currency, Cash + Fonepay/eSewa/Khalti QR payment tracking, PDF invoices, and 58mm/80mm thermal receipts.',
+      'Supports Cash, Fonepay QR, eSewa QR, and Khalti QR. Staff confirm QR payments manually—no automatic payment verification.',
   },
   {
     icon: Users,
-    title: 'Accountable Role Permissions',
+    title: 'Roles, Reports & Backups',
     description:
-      'Separates Admin, Manager, Cashier, and Waiter capabilities with Quick PIN sign-in, discount overrides, and daily cash reconciliation.',
+      'Admin, Manager, Cashier, and Waiter roles with PIN login, daily/weekly/monthly reports, PDF & Excel export, cash management, and backup/restore.',
   },
 ];
 
@@ -57,15 +57,14 @@ export function ProductIntroSection() {
           >
             <p>
               <strong className="font-semibold text-white">Restaurant POS &amp; Management System</strong>{' '}
-              (packaged as <span className="text-zinc-100">Nepali Restaurant POS</span>) is an
-              offline-first desktop application built for fine dining rooms, casual restaurants,
+              is an offline-first POS application for Windows and Android built for restaurants,
               cafes, fast food counters, and bakeries.
             </p>
             <p>
-              Instead of juggling handwritten KOT slips, disconnected spreadsheets, and fragile
-              internet-dependent web portals, staff work inside one local desktop workspace—from
-              assigning tables and sending orders to the kitchen, to splitting bills, printing
-              thermal receipts, exporting Excel/PDF reports, and verifying daily cash totals.
+              Take dine-in and takeaway orders, manage tables with transfer and merge, apply
+              discounts, split bills and payments (Cash, Fonepay QR, eSewa QR, and Khalti QR with
+              manual staff confirmation), export PDF and Excel reports, and track daily cash
+              balances and local backups.
             </p>
           </motion.div>
         </div>

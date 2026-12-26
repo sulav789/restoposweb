@@ -70,12 +70,12 @@ export function SystemRequirementsSection() {
           </p>
           <AnimatedWords
             as="h2"
-            text="What your counter machine needs."
+            text="What your device needs."
             className="mt-4 font-[var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl"
           />
           <p className="mt-4 text-base text-zinc-400">
-            Minimum and recommended hardware specifications for running the Windows 64-bit desktop
-            application, paired with verified packaging details from{' '}
+            Hardware requirements for running the Windows 64-bit desktop app (alongside the
+            standalone Android APK), paired with packaging details from{' '}
             <code className="text-zinc-200">package.json</code> and{' '}
             <code className="text-zinc-200">ARCHITECTURE.md</code>.
           </p>

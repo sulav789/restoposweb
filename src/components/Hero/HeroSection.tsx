@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ArrowDown, ArrowUpRight, Database, Download, Github, Monitor, ShieldCheck } from 'lucide-react';
+import { ArrowDown, Database, Download, Monitor, ShieldCheck, Smartphone, WifiOff } from 'lucide-react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -26,6 +26,9 @@ export function HeroSection({ github, onExpandScreenshot }: HeroSectionProps) {
   const heroScreenshot = SCREENSHOT_ASSETS[0];
   const publishedTag = github.latestRelease?.tag_name;
   const installerAsset = github.windowsInstaller;
+  const windowsDownloadUrl = installerAsset
+    ? installerAsset.browser_download_url
+    : SITE_CONFIG.setupDownloadUrl;
 
   useEffect(() => {
     if (reducedMotion || !sectionRef.current || !mockupRef.current) return;
@@ -106,23 +109,19 @@ export function HeroSection({ github, onExpandScreenshot }: HeroSectionProps) {
           >
             <span className="inline-flex items-center gap-1.5 text-[#FF9C59]">
               <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
-              Windows Desktop App
+              Windows &amp; Android
             </span>
             <span className="text-zinc-600" aria-hidden="true">·</span>
             <span>Offline-First SQLite</span>
-            {publishedTag && (
-              <>
-                <span className="hidden text-zinc-600 sm:inline" aria-hidden="true">·</span>
-                <span className="font-mono text-zinc-300">Release v{publishedTag}</span>
-              </>
-            )}
+            <span className="hidden text-zinc-600 sm:inline" aria-hidden="true">·</span>
+            <span className="font-mono text-zinc-300">v{publishedTag ?? SITE_CONFIG.version}</span>
           </motion.div>
 
           <AnimatedWords
             as="h1"
             trigger="mount"
             text={SITE_CONFIG.tagline}
-            highlightWords={['restaurant.', 'paperwork.']}
+            highlightWords={['Windows', 'Android']}
             className="font-[var(--font-display)] text-4xl font-extrabold tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.65rem] lg:leading-[1.03]"
           />
 
@@ -132,71 +131,61 @@ export function HeroSection({ github, onExpandScreenshot }: HeroSectionProps) {
             transition={{ duration: 0.7, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
             className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-xl"
           >
-            A powerful offline-first restaurant POS and management system designed to simplify daily
-            restaurant operations.
+            {SITE_CONFIG.subtext}
           </motion.p>
 
-          {/* Verified Highlights */}
-          <motion.ul
-            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-zinc-300 sm:text-sm"
-          >
-            <li className="inline-flex items-center gap-2">
-              <Database className="h-4 w-4 text-[#FF6B00]" aria-hidden="true" />
-              Local SQLite WAL persistence
-            </li>
-            <li className="inline-flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#E11D48]" aria-hidden="true" />
-              4-role PIN &amp; scrypt authentication
-            </li>
-            <li className="inline-flex items-center gap-2">
-              <Github className="h-4 w-4 text-[#D946EF]" aria-hidden="true" />
-              Public GitHub repository
-            </li>
-          </motion.ul>
-
-          {/* Primary & Secondary CTA Buttons */}
+          {/* Primary & Secondary Download CTA Buttons */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.46, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row"
+            transition={{ duration: 0.7, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-9 flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:items-center"
           >
             <MagneticWrapper>
-              {installerAsset ? (
-                <a
-                  href={installerAsset.browser_download_url}
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#FF6B00] via-[#E11D48] to-[#9333EA] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_40px_-10px_rgba(255,107,0,0.65)] transition-transform duration-200 hover:scale-[1.02] sm:text-base"
-                >
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  Download for Windows (v{publishedTag})
-                </a>
-              ) : (
-                <a
-                  href="#download"
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#FF6B00] via-[#E11D48] to-[#9333EA] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_40px_-10px_rgba(255,107,0,0.65)] transition-transform duration-200 hover:scale-[1.02] sm:text-base"
-                >
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  Download for Windows
-                </a>
-              )}
+              <a
+                href={windowsDownloadUrl}
+                target={installerAsset ? undefined : '_blank'}
+                rel={installerAsset ? undefined : 'noopener noreferrer'}
+                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#FF6B00] via-[#E11D48] to-[#9333EA] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_40px_-10px_rgba(255,107,0,0.65)] transition-transform duration-200 hover:scale-[1.02] sm:w-auto sm:text-base"
+              >
+                <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                Download for Windows (.exe)
+              </a>
             </MagneticWrapper>
 
             <MagneticWrapper>
               <a
-                href={SITE_CONFIG.github.repoUrl}
+                href={SITE_CONFIG.androidApkDownloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-white/16 bg-black/45 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-white/30 hover:bg-white/[0.08] sm:text-base"
+                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full border border-white/16 bg-black/45 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-white/30 hover:bg-white/[0.08] sm:w-auto sm:text-base"
               >
-                <Github className="h-4 w-4" aria-hidden="true" />
-                Explore on GitHub
-                <ArrowUpRight className="h-4 w-4 text-zinc-400" aria-hidden="true" />
+                <Smartphone className="h-4 w-4 shrink-0 text-[#FF9C59]" aria-hidden="true" />
+                Download for Android (APK)
               </a>
             </MagneticWrapper>
           </motion.div>
+
+          {/* Benefits Strip */}
+          <motion.ul
+            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="mx-auto mt-8 grid max-w-3xl gap-3 rounded-2xl border border-white/10 bg-black/40 p-4 text-xs font-medium text-zinc-200 backdrop-blur-md sm:grid-cols-3 sm:rounded-full sm:px-6 sm:py-3 sm:text-sm"
+          >
+            <li className="inline-flex items-center justify-center gap-2">
+              <WifiOff className="h-4 w-4 shrink-0 text-[#FF6B00]" aria-hidden="true" />
+              Works offline
+            </li>
+            <li className="inline-flex items-center justify-center gap-2">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#E11D48]" aria-hidden="true" />
+              Your data stays on your device
+            </li>
+            <li className="inline-flex items-center justify-center gap-2">
+              <Database className="h-4 w-4 shrink-0 text-[#D946EF]" aria-hidden="true" />
+              Runs on Windows PCs and Android
+            </li>
+          </motion.ul>
         </div>
 
         {/* Floating Desktop Application Preview */}

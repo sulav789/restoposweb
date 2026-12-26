@@ -6,6 +6,7 @@ import {
   FileSpreadsheet,
   FileText,
   Layers,
+  Smartphone,
   Terminal,
   Zap,
 } from 'lucide-react';
@@ -14,6 +15,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { AnimatedWords } from '@/components/shared/AnimatedWords';
 
 const ICON_BY_ID: Record<string, typeof Cpu> = {
+  capacitor: Smartphone,
   electron: Layers,
   react: Atom,
   typescript: Terminal,
@@ -36,11 +38,11 @@ export function TechStackSection() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#FF8A3D]">
-              Desktop Application Stack
+              Cross-Platform Application Stack
             </p>
             <AnimatedWords
               as="h2"
-              text="Verified technologies powering the desktop runtime."
+              text="Technologies powering Windows and Android."
               className="mt-4 font-[var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl"
             />
           </div>

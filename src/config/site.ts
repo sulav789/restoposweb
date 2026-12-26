@@ -6,14 +6,26 @@ export const SITE_CONFIG = {
   productName: 'Restaurant POS & Management System',
   packageProductName: 'Nepali Restaurant POS',
   shortBrand: 'Restaurant POS',
-  tagline: 'Run your restaurant. Not your paperwork.',
+  tagline: 'Offline restaurant POS for Windows and Android',
+  subtext: 'Take orders, bill tables and track sales without internet.',
   description:
-    'A 100% offline-first Windows desktop Restaurant POS and Management System built with Electron, React, TypeScript, and local SQLite.',
-  fallbackVersion: '1.0.0',
-  targetPlatform: 'Windows (x64)',
+    'An offline-first Restaurant POS and Management System for Windows and Android built with React, TypeScript, SQLite, Electron (Windows), and Capacitor (Android).',
+  version: '1.1.0',
+  fallbackVersion: '1.1.0',
+  targetPlatform: 'Windows (x64) & Android (APK)',
   installerPattern: /setup.*\.(exe|msi)$|\.(exe|msi)$/i,
   setupDownloadUrl:
     'https://drive.google.com/file/d/19LGSy1fVzpwjcb5FTZ6MYIfPSDm8EGMU/view?usp=drive_link',
+  androidApkDownloadUrl:
+    'https://drive.usercontent.google.com/download?id=1Y7-V9B7tMsC4WzY3BJD5bV-ypIkhcrX9&export=download&authuser=0',
+  supportEmail: 'sulavthakur83@gmail.com',
+
+  social: {
+    instagram: 'https://www.instagram.com/5u14v/',
+    x: 'https://x.com/sulavt47_',
+    email: 'mailto:sulavthakur83@gmail.com',
+    github: 'https://github.com/sulav789',
+  },
 
   github: {
     owner: GITHUB_OWNER,
@@ -39,6 +51,7 @@ export const SITE_CONFIG = {
   ],
 
   screenshotsDir: '/images/screenshots',
+  androidScreenshotsDir: '/android-screenshots',
   brandingDir: '/images/branding',
 
   docs: {

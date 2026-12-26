@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { AlertCircle, DatabaseBackup, Lock, RefreshCw, WifiOff } from 'lucide-react';
-import { EXCLUDED_MODULES_NOTE } from '@/data/productData';
+import { EXCLUDED_MODULES_NOTE, KEY_LIMITATIONS } from '@/data/productData';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { AnimatedWords } from '@/components/shared/AnimatedWords';
 
@@ -62,7 +62,7 @@ export function OfflinePhilosophySection() {
           />
           <p className="mt-6 text-base leading-relaxed text-zinc-300 sm:text-lg">
             Every table assignment, menu price, order line, payment confirmation, and cash balance
-            lives inside SQLite on your own Windows machine—validated in the Electron Main Process.
+            lives inside a local SQLite database on your own Windows PC or Android device.
           </p>
         </div>
 
@@ -97,25 +97,34 @@ export function OfflinePhilosophySection() {
           })}
         </div>
 
-        {/* Honest Scope Boundary Panel */}
+        {/* Clear Limitations Panel */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 rounded-2xl border border-white/10 bg-[#0D0D10] p-6 sm:p-8"
+          className="mt-10 rounded-2xl border border-[#FF6B00]/25 bg-[#0D0D10] p-6 sm:p-8"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-            <div className="max-w-xl">
-              <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-zinc-300">
+            <div className="max-w-xl space-y-3">
+              <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#FF9C59]">
                 <AlertCircle className="h-4 w-4 text-[#FF6B00]" aria-hidden="true" />
-                Documented Scope &amp; Boundaries
+                Clear Limitations
               </div>
-              <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-                To keep the single-device workflow focused and deterministic,{' '}
-                <code className="text-zinc-200">ARCHITECTURE.md</code> explicitly excludes several
-                modules from this release. QR payments (Fonepay, eSewa, Khalti) are confirmed
-                manually by staff rather than through online payment gateway webhooks.
+              <ul className="space-y-2.5 text-sm leading-relaxed text-zinc-200">
+                {KEY_LIMITATIONS.map((limitation) => (
+                  <li key={limitation} className="flex items-start gap-2.5">
+                    <span
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]"
+                      aria-hidden="true"
+                    />
+                    <span>{limitation}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs leading-relaxed text-zinc-400">
+                QR payments (Fonepay QR, eSewa QR, Khalti QR) are confirmed manually by staff rather
+                than through automatic payment verification.
               </p>
             </div>
             <ul className="grid gap-2 text-xs text-zinc-400 sm:grid-cols-2 lg:min-w-[420px]">
